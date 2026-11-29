@@ -1,16 +1,87 @@
+import type { Metadata } from "next";
+import { JetBrains_Mono } from "next/font/google";
+import { cn } from "@/lib/utils";
+import { SmoothCursor } from "@/components/ui/smooth-cursor"
+
 import "./globals.css";
+
+const jetbrainsMono = JetBrains_Mono({
+    subsets: ["latin"],
+    variable: "--font-jetbrains-mono",
+    display: "swap",
+});
+
+export const metadata: Metadata = {
+    metadataBase: new URL("https://req-pilot.xyz"),
+
+    title: {
+        default: "ReqPilot — Your APIs. Your control.",
+        template: "%s | ReqPilot",
+    },
+
+    description:
+        "A local-first, cross-platform desktop API client built for developers who want simplicity without sacrificing control.",
+
+    applicationName: "ReqPilot",
+
+    keywords: [
+        "ReqPilot",
+        "API Client",
+        "REST API",
+        "HTTP Client",
+        "API Testing",
+        "Developer Tools",
+    ],
+
+    icons: {
+        icon: "/reqpilot.svg",
+    },
+
+    openGraph: {
+        title: "ReqPilot — Your APIs. Your control.",
+        description:
+            "A local-first, cross-platform desktop API client for developers.",
+        url: "https://req-pilot.xyz",
+        siteName: "ReqPilot",
+        type: "website",
+    },
+
+    twitter: {
+        card: "summary",
+        title: "ReqPilot — Your APIs. Your control.",
+        description:
+            "A local-first desktop API client for developers.",
+    },
+};
 
 export default function RootLayout({
     children,
-}: {
+}: Readonly<{
     children: React.ReactNode;
-}) {
+}>) {
     return (
         <html
             lang="en"
+            className={cn(
+                "dark font-mono",
+                jetbrainsMono.variable
+            )}
         >
-            <body className="bg-gradient-page min-h-svh antialiased">
-                {children}
+            <body
+                className={cn(
+                    "bg-gradient-page text-foreground",
+                    "min-h-svh flex flex-col antialiased"
+                )}
+            >
+                {/* <Pointer className="fill-blue-500" /> */}
+                <SmoothCursor />
+                {/* Navbar */}
+
+                <main className="flex-1">
+                    {children}
+                </main>
+
+                {/* Footer */}
             </body>
         </html>
     );
