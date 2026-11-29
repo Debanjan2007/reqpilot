@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { SmoothCursor } from "@/components/ui/smooth-cursor"
 import { Navbar } from '@/components/layout/Navbar'
+import { Footer } from '@/components/layout/Footer'
 
 import "./globals.css";
 
@@ -83,6 +84,7 @@ export default function RootLayout({
                 </main>
 
                 {/* Footer */}
+                <Footer />
             </body>
         </html>
     );
