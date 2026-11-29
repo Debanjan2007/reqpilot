@@ -1,4 +1,4 @@
-﻿
+﻿"use client"
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -134,7 +134,7 @@ export function Footer() {
                                         absolute inline-flex
                                         h-full w-full
                                         animate-ping rounded-full
-                                        bg-primary opacity-50
+                                        bg-brand-300 opacity-50
                                         motion-reduce:animate-none
                                     "
                                 />
@@ -169,7 +169,7 @@ export function Footer() {
                     "
                 >
                     <p>
-                        © {new Date().getFullYear()} ReqPilot.
+                        © 2026 ReqPilot.
                         Built for developers.
                     </p>
 
