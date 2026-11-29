@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { SmoothCursor } from "@/components/ui/smooth-cursor"
+import { Navbar } from '@/components/layout/Navbar'
 
 import "./globals.css";
 
@@ -76,7 +77,7 @@ export default function RootLayout({
                 {/* <Pointer className="fill-blue-500" /> */}
                 <SmoothCursor />
                 {/* Navbar */}
-
+                <Navbar />
                 <main className="flex-1">
                     {children}
                 </main>
